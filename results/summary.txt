@@ -1,0 +1,618 @@
+hardware threads: 20, seed: 0xb5eed, warmup 5, trials 31
+
+== blake3  log_n=16  k=500  uniform  (165.8 ns/hash, 941 updates/batch, 5.1% rejected) ==
+  algorithm                           median_us    nodes  vs_topdown  vs_best_seq
+  check transfers                         251.0
+  topdown                                1273.0     5967       1.00x        1.00x
+  prep                                     85.0        0      14.98x       14.98x
+  naive                                  2653.0    15088       0.48x        0.48x
+  bottom_up                              1129.0     5967       1.13x        1.00x
+  forkjoin_threads P=1 g=16              1309.0     5967       0.97x        0.86x
+  forkjoin_omp P=1 g=16                  1289.0     5967       0.99x        0.88x
+  forkjoin_threads P=1 g=128             1435.0     5967       0.89x        0.79x
+  forkjoin_omp P=1 g=128                 1318.0     5967       0.97x        0.86x
+  forkjoin_threads P=2 g=16               972.0     5967       1.31x        1.16x
+  forkjoin_omp P=2 g=16                   761.0     5967       1.67x        1.48x
+  forkjoin_threads P=2 g=128              826.0     5967       1.54x        1.37x
+  forkjoin_omp P=2 g=128                  788.0     5967       1.62x        1.43x
+  forkjoin_threads P=4 g=16               886.0     5967       1.44x        1.27x
+  forkjoin_omp P=4 g=16                  1351.0     5967       0.94x        0.84x
+  forkjoin_threads P=4 g=128              855.0     5967       1.49x        1.32x
+  forkjoin_omp P=4 g=128                 1262.0     5967       1.01x        0.89x
+  forkjoin_threads P=6 g=16               972.0     5967       1.31x        1.16x
+  forkjoin_omp P=6 g=16                  1287.0     5967       0.99x        0.88x
+  forkjoin_threads P=6 g=128              880.0     5967       1.45x        1.28x
+  forkjoin_omp P=6 g=128                 1342.0     5967       0.95x        0.84x
+  forkjoin_threads P=8 g=16              1036.0     5967       1.23x        1.09x
+  forkjoin_omp P=8 g=16                   661.0     5967       1.93x        1.71x
+  forkjoin_threads P=8 g=128              612.0     5967       2.08x        1.84x
+  forkjoin_omp P=8 g=128                  445.0     5967       2.86x        2.54x
+  forkjoin_threads P=14 g=16              671.0     5967       1.90x        1.68x
+  forkjoin_omp P=14 g=16                  474.0     5967       2.69x        2.38x
+  forkjoin_threads P=14 g=128             472.0     5967       2.70x        2.39x
+  forkjoin_omp P=14 g=128                 459.0     5967       2.77x        2.46x
+  forkjoin_threads P=20 g=16              739.0     5967       1.72x        1.53x
+  forkjoin_omp P=20 g=16                  428.0     5967       2.97x        2.64x
+  forkjoin_threads P=20 g=128             448.0     5967       2.84x        2.52x
+  forkjoin_omp P=20 g=128                 457.0     5967       2.79x        2.47x
+  partitioned P=1 d=3                     915.0     5967       1.39x        1.23x
+  partitioned P=1 d=6                     916.0     5967       1.39x        1.23x
+  partitioned P=2 d=3                     625.0     5967       2.04x        1.81x
+  partitioned P=2 d=6                     625.0     5967       2.04x        1.81x
+  partitioned P=4 d=3                     440.0     5967       2.89x        2.57x
+  partitioned P=4 d=6                     468.0     5967       2.72x        2.41x
+  partitioned P=6 d=3                     416.0     5967       3.06x        2.71x
+  partitioned P=6 d=6                     394.0     5967       3.23x        2.87x
+  partitioned P=8 d=3                     456.0     5967       2.79x        2.48x
+  partitioned P=8 d=6                     449.0     5967       2.84x        2.51x
+  partitioned P=14 d=3                    514.0     5967       2.48x        2.20x
+  partitioned P=14 d=6                    558.0     5967       2.28x        2.02x
+  partitioned P=20 d=3                    653.0     5967       1.95x        1.73x
+  partitioned P=20 d=6                    692.0     5967       1.84x        1.63x
+
+== blake3  log_n=16  k=500  clustered  (165.8 ns/hash, 916 updates/batch, 5.0% rejected) ==
+  algorithm                           median_us    nodes  vs_topdown  vs_best_seq
+  check transfers                         101.0
+  topdown                                 609.0     4021       1.00x        1.00x
+  prep                                     80.0        0       7.61x        7.61x
+  naive                                  1932.0    14432       0.32x        0.32x
+  bottom_up                               592.0     4021       1.03x        1.00x
+  forkjoin_threads P=1 g=16               623.0     4021       0.98x        0.95x
+  forkjoin_omp P=1 g=16                   620.0     4021       0.98x        0.95x
+  forkjoin_threads P=1 g=128              614.0     4021       0.99x        0.96x
+  forkjoin_omp P=1 g=128                  610.0     4021       1.00x        0.97x
+  forkjoin_threads P=2 g=16               475.0     4021       1.28x        1.25x
+  forkjoin_omp P=2 g=16                   429.0     4021       1.42x        1.38x
+  forkjoin_threads P=2 g=128              481.0     4021       1.27x        1.23x
+  forkjoin_omp P=2 g=128                  417.0     4021       1.46x        1.42x
+  forkjoin_threads P=4 g=16               380.0     4021       1.60x        1.56x
+  forkjoin_omp P=4 g=16                   324.0     4021       1.88x        1.83x
+  forkjoin_threads P=4 g=128              364.0     4021       1.67x        1.63x
+  forkjoin_omp P=4 g=128                  327.0     4021       1.86x        1.81x
+  forkjoin_threads P=6 g=16               466.0     4021       1.31x        1.27x
+  forkjoin_omp P=6 g=16                   326.0     4021       1.87x        1.82x
+  forkjoin_threads P=6 g=128              478.0     4021       1.27x        1.24x
+  forkjoin_omp P=6 g=128                  434.0     4021       1.40x        1.36x
+  forkjoin_threads P=8 g=16               500.0     4021       1.22x        1.18x
+  forkjoin_omp P=8 g=16                   301.0     4021       2.02x        1.97x
+  forkjoin_threads P=8 g=128              389.0     4021       1.57x        1.52x
+  forkjoin_omp P=8 g=128                  322.0     4021       1.89x        1.84x
+  forkjoin_threads P=14 g=16              534.0     4021       1.14x        1.11x
+  forkjoin_omp P=14 g=16                  338.0     4021       1.80x        1.75x
+  forkjoin_threads P=14 g=128             383.0     4021       1.59x        1.55x
+  forkjoin_omp P=14 g=128                 359.0     4021       1.70x        1.65x
+  forkjoin_threads P=20 g=16              644.0     4021       0.95x        0.92x
+  forkjoin_omp P=20 g=16                  374.0     4021       1.63x        1.58x
+  forkjoin_threads P=20 g=128             394.0     4021       1.55x        1.50x
+  forkjoin_omp P=20 g=128                 423.0     4021       1.44x        1.40x
+  partitioned P=1 d=3                     642.0     4021       0.95x        0.92x
+  partitioned P=1 d=6                     611.0     4021       1.00x        0.97x
+  partitioned P=2 d=3                     439.0     4021       1.39x        1.35x
+  partitioned P=2 d=6                     418.0     4021       1.46x        1.42x
+  partitioned P=4 d=3                     382.0     4021       1.59x        1.55x
+  partitioned P=4 d=6                     317.0     4021       1.92x        1.87x
+  partitioned P=6 d=3                     383.0     4021       1.59x        1.55x
+  partitioned P=6 d=6                     313.0     4021       1.95x        1.89x
+  partitioned P=8 d=3                     409.0     4021       1.49x        1.45x
+  partitioned P=8 d=6                     349.0     4021       1.74x        1.70x
+  partitioned P=14 d=3                    501.0     4021       1.22x        1.18x
+  partitioned P=14 d=6                    494.0     4021       1.23x        1.20x
+  partitioned P=20 d=3                    635.0     4021       0.96x        0.93x
+  partitioned P=20 d=6                    645.0     4021       0.94x        0.92x
+
+== blake3  log_n=16  k=1000  uniform  (165.8 ns/hash, 1871 updates/batch, 5.1% rejected) ==
+  algorithm                           median_us    nodes  vs_topdown  vs_best_seq
+  check transfers                         230.0
+  topdown                                1551.0    10025       1.00x        1.00x
+  prep                                    168.0        0       9.23x        9.23x
+  naive                                  4022.0    30144       0.39x        0.39x
+  bottom_up                              1501.0    10025       1.03x        1.00x
+  forkjoin_threads P=1 g=16              1603.0    10025       0.97x        0.94x
+  forkjoin_omp P=1 g=16                  1619.0    10025       0.96x        0.93x
+  forkjoin_threads P=1 g=128             1616.0    10025       0.96x        0.93x
+  forkjoin_omp P=1 g=128                 1619.0    10025       0.96x        0.93x
+  forkjoin_threads P=2 g=16              1000.0    10025       1.55x        1.50x
+  forkjoin_omp P=2 g=16                   993.0    10025       1.56x        1.51x
+  forkjoin_threads P=2 g=128              995.0    10025       1.56x        1.51x
+  forkjoin_omp P=2 g=128                  943.0    10025       1.64x        1.59x
+  forkjoin_threads P=4 g=16               652.0    10025       2.38x        2.30x
+  forkjoin_omp P=4 g=16                   763.0    10025       2.03x        1.97x
+  forkjoin_threads P=4 g=128              666.0    10025       2.33x        2.25x
+  forkjoin_omp P=4 g=128                  764.0    10025       2.03x        1.96x
+  forkjoin_threads P=6 g=16               677.0    10025       2.29x        2.22x
+  forkjoin_omp P=6 g=16                   624.0    10025       2.49x        2.41x
+  forkjoin_threads P=6 g=128              661.0    10025       2.35x        2.27x
+  forkjoin_omp P=6 g=128                  607.0    10025       2.56x        2.47x
+  forkjoin_threads P=8 g=16               653.0    10025       2.38x        2.30x
+  forkjoin_omp P=8 g=16                   582.0    10025       2.66x        2.58x
+  forkjoin_threads P=8 g=128              632.0    10025       2.45x        2.38x
+  forkjoin_omp P=8 g=128                  538.0    10025       2.88x        2.79x
+  forkjoin_threads P=14 g=16              733.0    10025       2.12x        2.05x
+  forkjoin_omp P=14 g=16                  556.0    10025       2.79x        2.70x
+  forkjoin_threads P=14 g=128             692.0    10025       2.24x        2.17x
+  forkjoin_omp P=14 g=128                 540.0    10025       2.87x        2.78x
+  forkjoin_threads P=20 g=16              849.0    10025       1.83x        1.77x
+  forkjoin_omp P=20 g=16                  551.0    10025       2.81x        2.72x
+  forkjoin_threads P=20 g=128             650.0    10025       2.39x        2.31x
+  forkjoin_omp P=20 g=128                 570.0    10025       2.72x        2.63x
+  partitioned P=1 d=3                    1530.0    10025       1.01x        0.98x
+  partitioned P=1 d=6                    1545.0    10025       1.00x        0.97x
+  partitioned P=2 d=3                     969.0    10025       1.60x        1.55x
+  partitioned P=2 d=6                     950.0    10025       1.63x        1.58x
+  partitioned P=4 d=3                     649.0    10025       2.39x        2.31x
+  partitioned P=4 d=6                     645.0    10025       2.40x        2.33x
+  partitioned P=6 d=3                     626.0    10025       2.48x        2.40x
+  partitioned P=6 d=6                     554.0    10025       2.80x        2.71x
+  partitioned P=8 d=3                     599.0    10025       2.59x        2.51x
+  partitioned P=8 d=6                     568.0    10025       2.73x        2.64x
+  partitioned P=14 d=3                    646.0    10025       2.40x        2.32x
+  partitioned P=14 d=6                    654.0    10025       2.37x        2.30x
+  partitioned P=20 d=3                    771.0    10025       2.01x        1.95x
+  partitioned P=20 d=6                   1041.0    10025       1.49x        1.44x
+
+== blake3  log_n=16  k=1000  clustered  (165.8 ns/hash, 1766 updates/batch, 5.0% rejected) ==
+  algorithm                           median_us    nodes  vs_topdown  vs_best_seq
+  check transfers                         252.0
+  topdown                                 961.0     6334       1.00x        1.00x
+  prep                                    151.0        0       6.36x        6.36x
+  naive                                  3695.0    28592       0.26x        0.26x
+  bottom_up                               945.0     6334       1.02x        1.00x
+  forkjoin_threads P=1 g=16               977.0     6334       0.98x        0.97x
+  forkjoin_omp P=1 g=16                  1002.0     6334       0.96x        0.94x
+  forkjoin_threads P=1 g=128              973.0     6334       0.99x        0.97x
+  forkjoin_omp P=1 g=128                  989.0     6334       0.97x        0.96x
+  forkjoin_threads P=2 g=16               720.0     6334       1.33x        1.31x
+  forkjoin_omp P=2 g=16                   682.0     6334       1.41x        1.39x
+  forkjoin_threads P=2 g=128              719.0     6334       1.34x        1.31x
+  forkjoin_omp P=2 g=128                  637.0     6334       1.51x        1.48x
+  forkjoin_threads P=4 g=16               535.0     6334       1.80x        1.77x
+  forkjoin_omp P=4 g=16                   507.0     6334       1.90x        1.86x
+  forkjoin_threads P=4 g=128              575.0     6334       1.67x        1.64x
+  forkjoin_omp P=4 g=128                  483.0     6334       1.99x        1.96x
+  forkjoin_threads P=6 g=16               517.0     6334       1.86x        1.83x
+  forkjoin_omp P=6 g=16                   496.0     6334       1.94x        1.91x
+  forkjoin_threads P=6 g=128              651.0     6334       1.48x        1.45x
+  forkjoin_omp P=6 g=128                  516.0     6334       1.86x        1.83x
+  forkjoin_threads P=8 g=16               515.0     6334       1.87x        1.83x
+  forkjoin_omp P=8 g=16                   443.0     6334       2.17x        2.13x
+  forkjoin_threads P=8 g=128              502.0     6334       1.91x        1.88x
+  forkjoin_omp P=8 g=128                  434.0     6334       2.21x        2.18x
+  forkjoin_threads P=14 g=16              648.0     6334       1.48x        1.46x
+  forkjoin_omp P=14 g=16                  466.0     6334       2.06x        2.03x
+  forkjoin_threads P=14 g=128             509.0     6334       1.89x        1.86x
+  forkjoin_omp P=14 g=128                 431.0     6334       2.23x        2.19x
+  forkjoin_threads P=20 g=16              709.0     6334       1.36x        1.33x
+  forkjoin_omp P=20 g=16                  499.0     6334       1.93x        1.89x
+  forkjoin_threads P=20 g=128             506.0     6334       1.90x        1.87x
+  forkjoin_omp P=20 g=128                 464.0     6334       2.07x        2.04x
+  partitioned P=1 d=3                     965.0     6334       1.00x        0.98x
+  partitioned P=1 d=6                     978.0     6334       0.98x        0.97x
+  partitioned P=2 d=3                     666.0     6334       1.44x        1.42x
+  partitioned P=2 d=6                     619.0     6334       1.55x        1.53x
+  partitioned P=4 d=3                     524.0     6334       1.83x        1.80x
+  partitioned P=4 d=6                     465.0     6334       2.07x        2.03x
+  partitioned P=6 d=3                     568.0     6334       1.69x        1.66x
+  partitioned P=6 d=6                     426.0     6334       2.26x        2.22x
+  partitioned P=8 d=3                     550.0     6334       1.75x        1.72x
+  partitioned P=8 d=6                     434.0     6334       2.21x        2.18x
+  partitioned P=14 d=3                    605.0     6334       1.59x        1.56x
+  partitioned P=14 d=6                    556.0     6334       1.73x        1.70x
+  partitioned P=20 d=3                    676.0     6334       1.42x        1.40x
+  partitioned P=20 d=6                    680.0     6334       1.41x        1.39x
+
+== blake3  log_n=16  k=10000  uniform  (165.8 ns/hash, 16432 updates/batch, 5.3% rejected) ==
+  algorithm                           median_us    nodes  vs_topdown  vs_best_seq
+  check transfers                        1844.0
+  topdown                                6967.0    41100       1.00x        1.00x
+  prep                                   1410.0        0       4.94x        4.94x
+  naive                                 34390.0   262528       0.20x        0.20x
+  bottom_up                              6797.0    41100       1.03x        1.00x
+  forkjoin_threads P=1 g=16              6880.0    41100       1.01x        0.99x
+  forkjoin_omp P=1 g=16                  7345.0    41100       0.95x        0.93x
+  forkjoin_threads P=1 g=128             6880.0    41100       1.01x        0.99x
+  forkjoin_omp P=1 g=128                 6994.0    41100       1.00x        0.97x
+  forkjoin_threads P=2 g=16              4355.0    41100       1.60x        1.56x
+  forkjoin_omp P=2 g=16                  4513.0    41100       1.54x        1.51x
+  forkjoin_threads P=2 g=128             4387.0    41100       1.59x        1.55x
+  forkjoin_omp P=2 g=128                 4284.0    41100       1.63x        1.59x
+  forkjoin_threads P=4 g=16              2973.0    41100       2.34x        2.29x
+  forkjoin_omp P=4 g=16                  3629.0    41100       1.92x        1.87x
+  forkjoin_threads P=4 g=128             3030.0    41100       2.30x        2.24x
+  forkjoin_omp P=4 g=128                 3496.0    41100       1.99x        1.94x
+  forkjoin_threads P=6 g=16              3020.0    41100       2.31x        2.25x
+  forkjoin_omp P=6 g=16                  3018.0    41100       2.31x        2.25x
+  forkjoin_threads P=6 g=128             3062.0    41100       2.28x        2.22x
+  forkjoin_omp P=6 g=128                 2888.0    41100       2.41x        2.35x
+  forkjoin_threads P=8 g=16              2545.0    41100       2.74x        2.67x
+  forkjoin_omp P=8 g=16                  2708.0    41100       2.57x        2.51x
+  forkjoin_threads P=8 g=128             2585.0    41100       2.70x        2.63x
+  forkjoin_omp P=8 g=128                 2600.0    41100       2.68x        2.61x
+  forkjoin_threads P=14 g=16             2541.0    41100       2.74x        2.67x
+  forkjoin_omp P=14 g=16                 2426.0    41100       2.87x        2.80x
+  forkjoin_threads P=14 g=128            2528.0    41100       2.76x        2.69x
+  forkjoin_omp P=14 g=128                2259.0    41100       3.08x        3.01x
+  forkjoin_threads P=20 g=16             2523.0    41100       2.76x        2.69x
+  forkjoin_omp P=20 g=16                 2388.0    41100       2.92x        2.85x
+  forkjoin_threads P=20 g=128            2605.0    41100       2.67x        2.61x
+  forkjoin_omp P=20 g=128                2223.0    41100       3.13x        3.06x
+  partitioned P=1 d=3                    6880.0    41100       1.01x        0.99x
+  partitioned P=1 d=6                    6913.0    41100       1.01x        0.98x
+  partitioned P=2 d=3                    4378.0    41100       1.59x        1.55x
+  partitioned P=2 d=6                    4292.0    41100       1.62x        1.58x
+  partitioned P=4 d=3                    2933.0    41100       2.38x        2.32x
+  partitioned P=4 d=6                    2946.0    41100       2.36x        2.31x
+  partitioned P=6 d=3                    2881.0    41100       2.42x        2.36x
+  partitioned P=6 d=6                    2521.0    41100       2.76x        2.70x
+  partitioned P=8 d=3                    2506.0    41100       2.78x        2.71x
+  partitioned P=8 d=6                    2350.0    41100       2.96x        2.89x
+  partitioned P=14 d=3                   2505.0    41100       2.78x        2.71x
+  partitioned P=14 d=6                   2265.0    41100       3.08x        3.00x
+  partitioned P=20 d=3                   2565.0    41100       2.72x        2.65x
+  partitioned P=20 d=6                   2333.0    41100       2.99x        2.91x
+
+== blake3  log_n=16  k=10000  clustered  (165.8 ns/hash, 10208 updates/batch, 5.5% rejected) ==
+  algorithm                           median_us    nodes  vs_topdown  vs_best_seq
+  check transfers                        1204.0
+  topdown                                2798.0    15563       1.00x        1.00x
+  prep                                    903.0        0       3.10x        3.10x
+  naive                                 22122.0   178896       0.13x        0.13x
+  bottom_up                              2770.0    15563       1.01x        1.00x
+  forkjoin_threads P=1 g=16              2831.0    15563       0.99x        0.98x
+  forkjoin_omp P=1 g=16                  2936.0    15563       0.95x        0.94x
+  forkjoin_threads P=1 g=128             2930.0    15563       0.95x        0.95x
+  forkjoin_omp P=1 g=128                 3011.0    15563       0.93x        0.92x
+  forkjoin_threads P=2 g=16              2125.0    15563       1.32x        1.30x
+  forkjoin_omp P=2 g=16                  2067.0    15563       1.35x        1.34x
+  forkjoin_threads P=2 g=128             2128.0    15563       1.31x        1.30x
+  forkjoin_omp P=2 g=128                 2016.0    15563       1.39x        1.37x
+  forkjoin_threads P=4 g=16              1687.0    15563       1.66x        1.64x
+  forkjoin_omp P=4 g=16                  1650.0    15563       1.70x        1.68x
+  forkjoin_threads P=4 g=128             1668.0    15563       1.68x        1.66x
+  forkjoin_omp P=4 g=128                 1541.0    15563       1.82x        1.80x
+  forkjoin_threads P=6 g=16              1655.0    15563       1.69x        1.67x
+  forkjoin_omp P=6 g=16                  1634.0    15563       1.71x        1.70x
+  forkjoin_threads P=6 g=128             1775.0    15563       1.58x        1.56x
+  forkjoin_omp P=6 g=128                 1526.0    15563       1.83x        1.82x
+  forkjoin_threads P=8 g=16              1542.0    15563       1.81x        1.80x
+  forkjoin_omp P=8 g=16                  1506.0    15563       1.86x        1.84x
+  forkjoin_threads P=8 g=128             1558.0    15563       1.80x        1.78x
+  forkjoin_omp P=8 g=128                 1331.0    15563       2.10x        2.08x
+  forkjoin_threads P=14 g=16             1593.0    15563       1.76x        1.74x
+  forkjoin_omp P=14 g=16                 1507.0    15563       1.86x        1.84x
+  forkjoin_threads P=14 g=128            1557.0    15563       1.80x        1.78x
+  forkjoin_omp P=14 g=128                1322.0    15563       2.12x        2.10x
+  forkjoin_threads P=20 g=16             1656.0    15563       1.69x        1.67x
+  forkjoin_omp P=20 g=16                 1574.0    15563       1.78x        1.76x
+  forkjoin_threads P=20 g=128            1606.0    15563       1.74x        1.72x
+  forkjoin_omp P=20 g=128                1381.0    15563       2.03x        2.01x
+  partitioned P=1 d=3                    2835.0    15563       0.99x        0.98x
+  partitioned P=1 d=6                    2774.0    15563       1.01x        1.00x
+  partitioned P=2 d=3                    2135.0    15563       1.31x        1.30x
+  partitioned P=2 d=6                    1950.0    15563       1.43x        1.42x
+  partitioned P=4 d=3                    1730.0    15563       1.62x        1.60x
+  partitioned P=4 d=6                    1489.0    15563       1.88x        1.86x
+  partitioned P=6 d=3                    1585.0    15563       1.77x        1.75x
+  partitioned P=6 d=6                    1392.0    15563       2.01x        1.99x
+  partitioned P=8 d=3                    1753.0    15563       1.60x        1.58x
+  partitioned P=8 d=6                    1394.0    15563       2.01x        1.99x
+  partitioned P=14 d=3                   1644.0    15563       1.70x        1.68x
+  partitioned P=14 d=6                   1436.0    15563       1.95x        1.93x
+  partitioned P=20 d=3                   1686.0    15563       1.66x        1.64x
+  partitioned P=20 d=6                   1526.0    15563       1.83x        1.82x
+
+== blake3  log_n=20  k=500  uniform  (165.8 ns/hash, 950 updates/batch, 5.0% rejected) ==
+  algorithm                           median_us    nodes  vs_topdown  vs_best_seq
+  check transfers                         163.0
+  topdown                                1850.0     9835       1.00x        1.00x
+  prep                                    167.0        0      11.08x       11.08x
+  naive                                  3059.0    19120       0.60x        0.60x
+  bottom_up                              1587.0     9835       1.17x        1.00x
+  forkjoin_threads P=1 g=16              1923.0     9835       0.96x        0.83x
+  forkjoin_omp P=1 g=16                  2008.0     9835       0.92x        0.79x
+  forkjoin_threads P=1 g=128             1968.0     9835       0.94x        0.81x
+  forkjoin_omp P=1 g=128                 1907.0     9835       0.97x        0.83x
+  forkjoin_threads P=2 g=16              1117.0     9835       1.66x        1.42x
+  forkjoin_omp P=2 g=16                  1097.0     9835       1.69x        1.45x
+  forkjoin_threads P=2 g=128             1124.0     9835       1.65x        1.41x
+  forkjoin_omp P=2 g=128                 1094.0     9835       1.69x        1.45x
+  forkjoin_threads P=4 g=16               708.0     9835       2.61x        2.24x
+  forkjoin_omp P=4 g=16                  1025.0     9835       1.80x        1.55x
+  forkjoin_threads P=4 g=128              705.0     9835       2.62x        2.25x
+  forkjoin_omp P=4 g=128                  654.0     9835       2.83x        2.43x
+  forkjoin_threads P=6 g=16               742.0     9835       2.49x        2.14x
+  forkjoin_omp P=6 g=16                   673.0     9835       2.75x        2.36x
+  forkjoin_threads P=6 g=128              711.0     9835       2.60x        2.23x
+  forkjoin_omp P=6 g=128                  640.0     9835       2.89x        2.48x
+  forkjoin_threads P=8 g=16               687.0     9835       2.69x        2.31x
+  forkjoin_omp P=8 g=16                   632.0     9835       2.93x        2.51x
+  forkjoin_threads P=8 g=128              728.0     9835       2.54x        2.18x
+  forkjoin_omp P=8 g=128                  668.0     9835       2.77x        2.38x
+  forkjoin_threads P=14 g=16              819.0     9835       2.26x        1.94x
+  forkjoin_omp P=14 g=16                  511.0     9835       3.62x        3.11x
+  forkjoin_threads P=14 g=128             723.0     9835       2.56x        2.20x
+  forkjoin_omp P=14 g=128                 685.0     9835       2.70x        2.32x
+  forkjoin_threads P=20 g=16              879.0     9835       2.10x        1.81x
+  forkjoin_omp P=20 g=16                  555.0     9835       3.33x        2.86x
+  forkjoin_threads P=20 g=128             730.0     9835       2.53x        2.17x
+  forkjoin_omp P=20 g=128                 737.0     9835       2.51x        2.15x
+  partitioned P=1 d=3                    1839.0     9835       1.01x        0.86x
+  partitioned P=1 d=6                    1830.0     9835       1.01x        0.87x
+  partitioned P=2 d=3                    1325.0     9835       1.40x        1.20x
+  partitioned P=2 d=6                    1074.0     9835       1.72x        1.48x
+  partitioned P=4 d=3                     708.0     9835       2.61x        2.24x
+  partitioned P=4 d=6                     706.0     9835       2.62x        2.25x
+  partitioned P=6 d=3                     667.0     9835       2.77x        2.38x
+  partitioned P=6 d=6                     634.0     9835       2.92x        2.50x
+  partitioned P=8 d=3                     705.0     9835       2.62x        2.25x
+  partitioned P=8 d=6                     625.0     9835       2.96x        2.54x
+  partitioned P=14 d=3                    695.0     9835       2.66x        2.28x
+  partitioned P=14 d=6                    697.0     9835       2.65x        2.28x
+  partitioned P=20 d=3                    834.0     9835       2.22x        1.90x
+  partitioned P=20 d=6                    790.0     9835       2.34x        2.01x
+
+== blake3  log_n=20  k=500  clustered  (165.8 ns/hash, 924 updates/batch, 4.9% rejected) ==
+  algorithm                           median_us    nodes  vs_topdown  vs_best_seq
+  check transfers                         134.0
+  topdown                                 669.0     4124       1.00x        1.00x
+  prep                                     89.0        0       7.52x        7.52x
+  naive                                  2499.0    18720       0.27x        0.27x
+  bottom_up                               652.0     4124       1.03x        1.00x
+  forkjoin_threads P=1 g=16               675.0     4124       0.99x        0.97x
+  forkjoin_omp P=1 g=16                   700.0     4124       0.96x        0.93x
+  forkjoin_threads P=1 g=128              666.0     4124       1.00x        0.98x
+  forkjoin_omp P=1 g=128                  687.0     4124       0.97x        0.95x
+  forkjoin_threads P=2 g=16               577.0     4124       1.16x        1.13x
+  forkjoin_omp P=2 g=16                   498.0     4124       1.34x        1.31x
+  forkjoin_threads P=2 g=128              547.0     4124       1.22x        1.19x
+  forkjoin_omp P=2 g=128                  429.0     4124       1.56x        1.52x
+  forkjoin_threads P=4 g=16               359.0     4124       1.86x        1.82x
+  forkjoin_omp P=4 g=16                   360.0     4124       1.86x        1.81x
+  forkjoin_threads P=4 g=128              387.0     4124       1.73x        1.68x
+  forkjoin_omp P=4 g=128                  311.0     4124       2.15x        2.10x
+  forkjoin_threads P=6 g=16               387.0     4124       1.73x        1.68x
+  forkjoin_omp P=6 g=16                   310.0     4124       2.16x        2.10x
+  forkjoin_threads P=6 g=128              362.0     4124       1.85x        1.80x
+  forkjoin_omp P=6 g=128                  294.0     4124       2.28x        2.22x
+  forkjoin_threads P=8 g=16               409.0     4124       1.64x        1.59x
+  forkjoin_omp P=8 g=16                   295.0     4124       2.27x        2.21x
+  forkjoin_threads P=8 g=128              358.0     4124       1.87x        1.82x
+  forkjoin_omp P=8 g=128                  305.0     4124       2.19x        2.14x
+  forkjoin_threads P=14 g=16              471.0     4124       1.42x        1.38x
+  forkjoin_omp P=14 g=16                  325.0     4124       2.06x        2.01x
+  forkjoin_threads P=14 g=128             373.0     4124       1.79x        1.75x
+  forkjoin_omp P=14 g=128                 328.0     4124       2.04x        1.99x
+  forkjoin_threads P=20 g=16              638.0     4124       1.05x        1.02x
+  forkjoin_omp P=20 g=16                  369.0     4124       1.81x        1.77x
+  forkjoin_threads P=20 g=128             364.0     4124       1.84x        1.79x
+  forkjoin_omp P=20 g=128                 354.0     4124       1.89x        1.84x
+  partitioned P=1 d=3                     653.0     4124       1.02x        1.00x
+  partitioned P=1 d=6                     657.0     4124       1.02x        0.99x
+  partitioned P=2 d=3                     487.0     4124       1.37x        1.34x
+  partitioned P=2 d=6                     472.0     4124       1.42x        1.38x
+  partitioned P=4 d=3                     424.0     4124       1.58x        1.54x
+  partitioned P=4 d=6                     362.0     4124       1.85x        1.80x
+  partitioned P=6 d=3                     460.0     4124       1.45x        1.42x
+  partitioned P=6 d=6                     362.0     4124       1.85x        1.80x
+  partitioned P=8 d=3                     480.0     4124       1.39x        1.36x
+  partitioned P=8 d=6                     365.0     4124       1.83x        1.79x
+  partitioned P=14 d=3                    492.0     4124       1.36x        1.33x
+  partitioned P=14 d=6                    452.0     4124       1.48x        1.44x
+  partitioned P=20 d=3                    597.0     4124       1.12x        1.09x
+  partitioned P=20 d=6                    600.0     4124       1.11x        1.09x
+
+== blake3  log_n=20  k=1000  uniform  (165.8 ns/hash, 1899 updates/batch, 5.0% rejected) ==
+  algorithm                           median_us    nodes  vs_topdown  vs_best_seq
+  check transfers                         338.0
+  topdown                                3480.0    17618       1.00x        1.00x
+  prep                                    315.0        0      11.05x       11.05x
+  naive                                  5936.0    38040       0.59x        0.59x
+  bottom_up                              2809.0    17618       1.24x        1.00x
+  forkjoin_threads P=1 g=16              3466.0    17618       1.00x        0.81x
+  forkjoin_omp P=1 g=16                  3673.0    17618       0.95x        0.76x
+  forkjoin_threads P=1 g=128             3456.0    17618       1.01x        0.81x
+  forkjoin_omp P=1 g=128                 3631.0    17618       0.96x        0.77x
+  forkjoin_threads P=2 g=16              2119.0    17618       1.64x        1.33x
+  forkjoin_omp P=2 g=16                  2026.0    17618       1.72x        1.39x
+  forkjoin_threads P=2 g=128             1984.0    17618       1.75x        1.42x
+  forkjoin_omp P=2 g=128                 1983.0    17618       1.75x        1.42x
+  forkjoin_threads P=4 g=16              1245.0    17618       2.80x        2.26x
+  forkjoin_omp P=4 g=16                  1497.0    17618       2.32x        1.88x
+  forkjoin_threads P=4 g=128             1268.0    17618       2.74x        2.22x
+  forkjoin_omp P=4 g=128                 1513.0    17618       2.30x        1.86x
+  forkjoin_threads P=6 g=16              1244.0    17618       2.80x        2.26x
+  forkjoin_omp P=6 g=16                  1222.0    17618       2.85x        2.30x
+  forkjoin_threads P=6 g=128             1205.0    17618       2.89x        2.33x
+  forkjoin_omp P=6 g=128                 1134.0    17618       3.07x        2.48x
+  forkjoin_threads P=8 g=16              1061.0    17618       3.28x        2.65x
+  forkjoin_omp P=8 g=16                  1029.0    17618       3.38x        2.73x
+  forkjoin_threads P=8 g=128             1050.0    17618       3.31x        2.68x
+  forkjoin_omp P=8 g=128                  981.0    17618       3.55x        2.86x
+  forkjoin_threads P=14 g=16             1131.0    17618       3.08x        2.48x
+  forkjoin_omp P=14 g=16                  971.0    17618       3.58x        2.89x
+  forkjoin_threads P=14 g=128            1140.0    17618       3.05x        2.46x
+  forkjoin_omp P=14 g=128                1237.0    17618       2.81x        2.27x
+  forkjoin_threads P=20 g=16             1337.0    17618       2.60x        2.10x
+  forkjoin_omp P=20 g=16                  990.0    17618       3.52x        2.84x
+  forkjoin_threads P=20 g=128            1218.0    17618       2.86x        2.31x
+  forkjoin_omp P=20 g=128                 965.0    17618       3.61x        2.91x
+  partitioned P=1 d=3                    3431.0    17618       1.01x        0.82x
+  partitioned P=1 d=6                    3453.0    17618       1.01x        0.81x
+  partitioned P=2 d=3                    2001.0    17618       1.74x        1.40x
+  partitioned P=2 d=6                    1972.0    17618       1.76x        1.42x
+  partitioned P=4 d=3                    1228.0    17618       2.83x        2.29x
+  partitioned P=4 d=6                    1229.0    17618       2.83x        2.29x
+  partitioned P=6 d=3                    1163.0    17618       2.99x        2.42x
+  partitioned P=6 d=6                     979.0    17618       3.55x        2.87x
+  partitioned P=8 d=3                    1179.0    17618       2.95x        2.38x
+  partitioned P=8 d=6                     974.0    17618       3.57x        2.88x
+  partitioned P=14 d=3                   1105.0    17618       3.15x        2.54x
+  partitioned P=14 d=6                    972.0    17618       3.58x        2.89x
+  partitioned P=20 d=3                   1082.0    17618       3.22x        2.60x
+  partitioned P=20 d=6                   1060.0    17618       3.28x        2.65x
+
+== blake3  log_n=20  k=1000  clustered  (165.8 ns/hash, 1786 updates/batch, 5.1% rejected) ==
+  algorithm                           median_us    nodes  vs_topdown  vs_best_seq
+  check transfers                         268.0
+  topdown                                1018.0     6435       1.00x        1.00x
+  prep                                    159.0        0       6.40x        6.40x
+  naive                                  4871.0    36240       0.21x        0.21x
+  bottom_up                               995.0     6435       1.02x        1.00x
+  forkjoin_threads P=1 g=16              1038.0     6435       0.98x        0.96x
+  forkjoin_omp P=1 g=16                  1060.0     6435       0.96x        0.94x
+  forkjoin_threads P=1 g=128             1016.0     6435       1.00x        0.98x
+  forkjoin_omp P=1 g=128                 1027.0     6435       0.99x        0.97x
+  forkjoin_threads P=2 g=16               829.0     6435       1.23x        1.20x
+  forkjoin_omp P=2 g=16                   708.0     6435       1.44x        1.41x
+  forkjoin_threads P=2 g=128              830.0     6435       1.23x        1.20x
+  forkjoin_omp P=2 g=128                  723.0     6435       1.41x        1.38x
+  forkjoin_threads P=4 g=16               590.0     6435       1.73x        1.69x
+  forkjoin_omp P=4 g=16                   511.0     6435       1.99x        1.95x
+  forkjoin_threads P=4 g=128              564.0     6435       1.80x        1.76x
+  forkjoin_omp P=4 g=128                  543.0     6435       1.87x        1.83x
+  forkjoin_threads P=6 g=16               563.0     6435       1.81x        1.77x
+  forkjoin_omp P=6 g=16                   489.0     6435       2.08x        2.03x
+  forkjoin_threads P=6 g=128              526.0     6435       1.94x        1.89x
+  forkjoin_omp P=6 g=128                  459.0     6435       2.22x        2.17x
+  forkjoin_threads P=8 g=16               558.0     6435       1.82x        1.78x
+  forkjoin_omp P=8 g=16                   461.0     6435       2.21x        2.16x
+  forkjoin_threads P=8 g=128              624.0     6435       1.63x        1.59x
+  forkjoin_omp P=8 g=128                  504.0     6435       2.02x        1.97x
+  forkjoin_threads P=14 g=16              654.0     6435       1.56x        1.52x
+  forkjoin_omp P=14 g=16                  557.0     6435       1.83x        1.79x
+  forkjoin_threads P=14 g=128             608.0     6435       1.67x        1.64x
+  forkjoin_omp P=14 g=128                 493.0     6435       2.06x        2.02x
+  forkjoin_threads P=20 g=16              775.0     6435       1.31x        1.28x
+  forkjoin_omp P=20 g=16                  546.0     6435       1.86x        1.82x
+  forkjoin_threads P=20 g=128             547.0     6435       1.86x        1.82x
+  forkjoin_omp P=20 g=128                 489.0     6435       2.08x        2.03x
+  partitioned P=1 d=3                    1014.0     6435       1.00x        0.98x
+  partitioned P=1 d=6                    1013.0     6435       1.00x        0.98x
+  partitioned P=2 d=3                     744.0     6435       1.37x        1.34x
+  partitioned P=2 d=6                     677.0     6435       1.50x        1.47x
+  partitioned P=4 d=3                     629.0     6435       1.62x        1.58x
+  partitioned P=4 d=6                     508.0     6435       2.00x        1.96x
+  partitioned P=6 d=3                     645.0     6435       1.58x        1.54x
+  partitioned P=6 d=6                     548.0     6435       1.86x        1.82x
+  partitioned P=8 d=3                     656.0     6435       1.55x        1.52x
+  partitioned P=8 d=6                     517.0     6435       1.97x        1.92x
+  partitioned P=14 d=3                    695.0     6435       1.46x        1.43x
+  partitioned P=14 d=6                    576.0     6435       1.77x        1.73x
+  partitioned P=20 d=3                    708.0     6435       1.44x        1.41x
+  partitioned P=20 d=6                    720.0     6435       1.41x        1.38x
+
+== blake3  log_n=20  k=10000  uniform  (165.8 ns/hash, 18809 updates/batch, 5.1% rejected) ==
+  algorithm                           median_us    nodes  vs_topdown  vs_best_seq
+  check transfers                        3972.0
+  topdown                               21487.0   112172       1.00x        1.00x
+  prep                                   2234.0        0       9.62x        9.62x
+  naive                                 53021.0   376180       0.41x        0.41x
+  bottom_up                             20338.0   112172       1.06x        1.00x
+  forkjoin_threads P=1 g=16             21524.0   112172       1.00x        0.94x
+  forkjoin_omp P=1 g=16                 22198.0   112172       0.97x        0.92x
+  forkjoin_threads P=1 g=128            21751.0   112172       0.99x        0.94x
+  forkjoin_omp P=1 g=128                21641.0   112172       0.99x        0.94x
+  forkjoin_threads P=2 g=16             12321.0   112172       1.74x        1.65x
+  forkjoin_omp P=2 g=16                 12498.0   112172       1.72x        1.63x
+  forkjoin_threads P=2 g=128            12453.0   112172       1.73x        1.63x
+  forkjoin_omp P=2 g=128                12365.0   112172       1.74x        1.64x
+  forkjoin_threads P=4 g=16              7826.0   112172       2.75x        2.60x
+  forkjoin_omp P=4 g=16                  9571.0   112172       2.25x        2.12x
+  forkjoin_threads P=4 g=128             7827.0   112172       2.75x        2.60x
+  forkjoin_omp P=4 g=128                 9281.0   112172       2.32x        2.19x
+  forkjoin_threads P=6 g=16              7478.0   112172       2.87x        2.72x
+  forkjoin_omp P=6 g=16                  7563.0   112172       2.84x        2.69x
+  forkjoin_threads P=6 g=128             7737.0   112172       2.78x        2.63x
+  forkjoin_omp P=6 g=128                 7389.0   112172       2.91x        2.75x
+  forkjoin_threads P=8 g=16              6042.0   112172       3.56x        3.37x
+  forkjoin_omp P=8 g=16                  6510.0   112172       3.30x        3.12x
+  forkjoin_threads P=8 g=128             5910.0   112172       3.64x        3.44x
+  forkjoin_omp P=8 g=128                 6167.0   112172       3.48x        3.30x
+  forkjoin_threads P=14 g=16             5876.0   112172       3.66x        3.46x
+  forkjoin_omp P=14 g=16                 5082.0   112172       4.23x        4.00x
+  forkjoin_threads P=14 g=128            5515.0   112172       3.90x        3.69x
+  forkjoin_omp P=14 g=128                5058.0   112172       4.25x        4.02x
+  forkjoin_threads P=20 g=16             4689.0   112172       4.58x        4.34x
+  forkjoin_omp P=20 g=16                 4730.0   112172       4.54x        4.30x
+  forkjoin_threads P=20 g=128            4746.0   112172       4.53x        4.29x
+  forkjoin_omp P=20 g=128                4862.0   112172       4.42x        4.18x
+  partitioned P=1 d=3                   21793.0   112172       0.99x        0.93x
+  partitioned P=1 d=6                   21803.0   112172       0.99x        0.93x
+  partitioned P=2 d=3                   12340.0   112172       1.74x        1.65x
+  partitioned P=2 d=6                   12265.0   112172       1.75x        1.66x
+  partitioned P=4 d=3                    7713.0   112172       2.79x        2.64x
+  partitioned P=4 d=6                    7691.0   112172       2.79x        2.64x
+  partitioned P=6 d=3                    7450.0   112172       2.88x        2.73x
+  partitioned P=6 d=6                    6216.0   112172       3.46x        3.27x
+  partitioned P=8 d=3                    5890.0   112172       3.65x        3.45x
+  partitioned P=8 d=6                    5403.0   112172       3.98x        3.76x
+  partitioned P=14 d=3                   5876.0   112172       3.66x        3.46x
+  partitioned P=14 d=6                   4887.0   112172       4.40x        4.16x
+  partitioned P=20 d=3                   5885.0   112172       3.65x        3.46x
+  partitioned P=20 d=6                   4437.0   112172       4.84x        4.58x
+
+== blake3  log_n=20  k=10000  clustered  (165.8 ns/hash, 11008 updates/batch, 5.1% rejected) ==
+  algorithm                           median_us    nodes  vs_topdown  vs_best_seq
+  check transfers                        1490.0
+  topdown                                2986.0    15611       1.00x        1.00x
+  prep                                    943.0        0       3.17x        3.17x
+  naive                                 28986.0   223940       0.10x        0.10x
+  bottom_up                              2970.0    15611       1.01x        1.00x
+  forkjoin_threads P=1 g=16              2999.0    15611       1.00x        0.99x
+  forkjoin_omp P=1 g=16                  3092.0    15611       0.97x        0.96x
+  forkjoin_threads P=1 g=128             3056.0    15611       0.98x        0.97x
+  forkjoin_omp P=1 g=128                 3016.0    15611       0.99x        0.98x
+  forkjoin_threads P=2 g=16              2507.0    15611       1.19x        1.18x
+  forkjoin_omp P=2 g=16                  2116.0    15611       1.41x        1.40x
+  forkjoin_threads P=2 g=128             2497.0    15611       1.20x        1.19x
+  forkjoin_omp P=2 g=128                 2264.0    15611       1.32x        1.31x
+  forkjoin_threads P=4 g=16              1768.0    15611       1.69x        1.68x
+  forkjoin_omp P=4 g=16                  1804.0    15611       1.66x        1.65x
+  forkjoin_threads P=4 g=128             1633.0    15611       1.83x        1.82x
+  forkjoin_omp P=4 g=128                 1702.0    15611       1.75x        1.75x
+  forkjoin_threads P=6 g=16              1612.0    15611       1.85x        1.84x
+  forkjoin_omp P=6 g=16                  1710.0    15611       1.75x        1.74x
+  forkjoin_threads P=6 g=128             1628.0    15611       1.83x        1.82x
+  forkjoin_omp P=6 g=128                 1539.0    15611       1.94x        1.93x
+  forkjoin_threads P=8 g=16              1668.0    15611       1.79x        1.78x
+  forkjoin_omp P=8 g=16                  1579.0    15611       1.89x        1.88x
+  forkjoin_threads P=8 g=128             1652.0    15611       1.81x        1.80x
+  forkjoin_omp P=8 g=128                 1448.0    15611       2.06x        2.05x
+  forkjoin_threads P=14 g=16             1628.0    15611       1.83x        1.82x
+  forkjoin_omp P=14 g=16                 1621.0    15611       1.84x        1.83x
+  forkjoin_threads P=14 g=128            1786.0    15611       1.67x        1.66x
+  forkjoin_omp P=14 g=128                1392.0    15611       2.15x        2.13x
+  forkjoin_threads P=20 g=16             1735.0    15611       1.72x        1.71x
+  forkjoin_omp P=20 g=16                 1634.0    15611       1.83x        1.82x
+  forkjoin_threads P=20 g=128            1671.0    15611       1.79x        1.78x
+  forkjoin_omp P=20 g=128                1465.0    15611       2.04x        2.03x
+  partitioned P=1 d=3                    2986.0    15611       1.00x        0.99x
+  partitioned P=1 d=6                    2990.0    15611       1.00x        0.99x
+  partitioned P=2 d=3                    2085.0    15611       1.43x        1.42x
+  partitioned P=2 d=6                    2092.0    15611       1.43x        1.42x
+  partitioned P=4 d=3                    1936.0    15611       1.54x        1.53x
+  partitioned P=4 d=6                    1615.0    15611       1.85x        1.84x
+  partitioned P=6 d=3                    1872.0    15611       1.60x        1.59x
+  partitioned P=6 d=6                    1591.0    15611       1.88x        1.87x
+  partitioned P=8 d=3                    1977.0    15611       1.51x        1.50x
+  partitioned P=8 d=6                    1583.0    15611       1.89x        1.88x
+  partitioned P=14 d=3                   2016.0    15611       1.48x        1.47x
+  partitioned P=14 d=6                   1653.0    15611       1.81x        1.80x
+  partitioned P=20 d=3                   2000.0    15611       1.49x        1.49x
+  partitioned P=20 d=6                   1697.0    15611       1.76x        1.75x
+
+== summary (medians in us) ==
+log_n      k       dist  updates    rej%    check   topdown  bottomup    prep  best parallel                   par_us  self_rel  absolute
+   16    500    uniform      941    5.1%      251      1273      1129      85  partitioned P=6 d=6                394     3.23x     2.87x
+   16    500  clustered      916    5.0%      101       609       592      80  forkjoin_omp P=8 g=16              301     2.02x     1.97x
+   16   1000    uniform     1871    5.1%      230      1551      1501     168  forkjoin_omp P=8 g=128             538     2.88x     2.79x
+   16   1000  clustered     1766    5.0%      252       961       945     151  partitioned P=6 d=6                426     2.26x     2.22x
+   16  10000    uniform    16432    5.3%     1844      6967      6797    1410  forkjoin_omp P=20 g=128           2223     3.13x     3.06x
+   16  10000  clustered    10208    5.5%     1204      2798      2770     903  forkjoin_omp P=14 g=128           1322     2.12x     2.10x
+   20    500    uniform      950    5.0%      163      1850      1587     167  forkjoin_omp P=14 g=16             511     3.62x     3.11x
+   20    500  clustered      924    4.9%      134       669       652      89  forkjoin_omp P=6 g=128             294     2.28x     2.22x
+   20   1000    uniform     1899    5.0%      338      3480      2809     315  forkjoin_omp P=20 g=128            965     3.61x     2.91x
+   20   1000  clustered     1786    5.1%      268      1018       995     159  forkjoin_omp P=6 g=128             459     2.22x     2.17x
+   20  10000    uniform    18809    5.1%     3972     21487     20338    2234  partitioned P=20 d=6              4437     4.84x     4.58x
+   20  10000  clustered    11008    5.1%     1490      2986      2970     943  forkjoin_omp P=14 g=128           1392     2.15x     2.13x
+
+wrote results/timings.csv

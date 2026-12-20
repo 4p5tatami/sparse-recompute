@@ -1,0 +1,5 @@
+build/
+.vscode/
+*.exe
+compile_commands.json
+build-release/
